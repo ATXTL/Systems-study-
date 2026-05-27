@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VCE Systems Engineering — Units 1 & 2 Revision</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e17;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: #1f2d45;
+    --accent: #00d4ff;
+    --accent2: #ff6b35;
+    --accent3: #7c3aed;
+    --accent4: #10b981;
+    --accent5: #f59e0b;
+    --text: #e8edf5;
+    --text2: #8fa3be;
+    --text3: #4a6080;
+    --mono: 'Space Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+    --display: 'Playfair Display', serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10,14,23,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .logo {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+  }
+  .logo span { color: var(--text2); }
+  nav { display: flex; gap: 0.25rem; flex-wrap: wrap; }
+  nav button {
+    background: none; border: none;
+    font-family: var(--mono); font-size: 0.7rem;
+    color: var(--text3); cursor: pointer;
+    padding: 0.3rem 0.6rem;
+    border-radius: 4px;
+    transition: all 0.15s;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  nav button:hover, nav button.active { color: var(--accent); background: rgba(0,212,255,0.08); }
+
+  /* HERO */
+  .hero {
+    padding: 120px 2rem 60px;
+    max-width: 1200px; margin: 0 auto;
+    position: relative;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 60px; left: -200px; right: -200px; bottom: 0;
+    background: radial-gradient(ellipse 60% 40% at 50% 30%, rgba(0,212,255,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-label {
+    font-family: var(--mono); font-size: 0.75rem;
+    color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .hero-label::before {
+    content: ''; display: inline-block;
+    width: 40px; height: 1px; background: var(--accent);
+  }
+  .hero h1 {
+    font-family: var(--display);
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 900; line-height: 1.05;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero p {
+    font-size: 1.1rem; color: var(--text2);
+    max-width: 600px; margin-bottom: 2rem;
+  }
+  .hero-stats {
+    display: flex; gap: 2rem; flex-wrap: wrap;
+  }
+  .stat {
+    font-family: var(--mono);
+  }
+  .stat .num { font-size: 2rem; color: var(--accent); font-weight: 700; }
+  .stat .lbl { font-size: 0.7rem; color: var(--text3); letter-spacing: 0.1em; text-transform: uppercase; }
+
+  /* SEARCH */
+  .search-wrap {
+    max-width: 1200px; margin: 0 auto 3rem;
+    padding: 0 2rem;
+  }
+  .search-box {
+    position: relative;
+    max-width: 600px;
+  }
+  .search-box input {
+    width: 100%; padding: 0.85rem 1rem 0.85rem 3rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text); font-family: var(--sans); font-size: 0.95rem;
+    outline: none; transition: border-color 0.2s;
+  }
+  .search-box input:focus { border-color: var(--accent); }
+  .search-box input::placeholder { color: var(--text3); }
+  .search-icon {
+    position: absolute; left: 1rem; top: 50%; transform: translateY(-50%);
+    color: var(--text3); font-size: 1rem;
+  }
+
+  /* SECTION TABS */
+  .section-tabs {
+    max-width: 1200px; margin: 0 auto;
+    padding: 0 2rem 3rem;
+  }
+  .tab-group {
+    display: flex; gap: 0.5rem; flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+  .tab-btn {
+    padding: 0.5rem 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text2);
+    font-family: var(--mono); font-size: 0.75rem;
+    cursor: pointer; transition: all 0.15s;
+    text-transform: uppercase; letter-spacing: 0.07em;
+  }
+  .tab-btn:hover { border-color: var(--accent2); color: var(--accent2); }
+  .tab-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg);
+    font-weight: 700;
+  }
+
+  /* CONTENT SECTIONS */
+  .content-section { display: none; }
+  .content-section.active { display: block; }
+
+  /* TOPIC CARDS */
+  .topics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.5rem;
+  }
+  .topic-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+  .topic-card:hover {
+    border-color: var(--card-accent, var(--accent));
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+  }
+  .card-header {
+    padding: 1.25rem 1.5rem 1rem;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .card-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: rgba(0,212,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .card-title {
+    font-family: var(--mono); font-size: 0.85rem;
+    color: var(--text); font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .card-body {
+    padding: 1.25rem 1.5rem;
+    display: none;
+  }
+  .topic-card.open .card-body { display: block; }
+  .topic-card.open .card-header { border-color: var(--card-accent, var(--accent)); }
+  .card-body p {
+    color: var(--text2); font-size: 0.9rem; margin-bottom: 0.75rem;
+    line-height: 1.65;
+  }
+  .card-body h4 {
+    font-family: var(--mono); font-size: 0.75rem;
+    color: var(--card-accent, var(--accent));
+    text-transform: uppercase; letter-spacing: 0.1em;
+    margin: 1.25rem 0 0.5rem;
+  }
+  .card-body ul { list-style: none; padding: 0; }
+  .card-body ul li {
+    color: var(--text2); font-size: 0.88rem;
+    padding: 0.3rem 0; padding-left: 1.2rem; position: relative;
+  }
+  .card-body ul li::before {
+    content: '▸';
+    position: absolute; left: 0;
+    color: var(--card-accent, var(--accent));
+    font-size: 0.7rem; top: 0.35rem;
+  }
+  .card-toggle {
+    font-family: var(--mono); font-size: 0.7rem;
+    color: var(--text3); margin-left: auto;
+    transition: transform 0.2s;
+  }
+  .topic-card.open .card-toggle { transform: rotate(90deg); }
+
+  /* FORMULA BOXES */
+  .formula-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent5);
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    margin: 0.75rem 0;
+    font-family: var(--mono); font-size: 0.85rem;
+    color: var(--accent5);
+  }
+  .formula-box .label {
+    font-size: 0.7rem; color: var(--text3);
+    text-transform: uppercase; letter-spacing: 0.1em;
+    margin-bottom: 0.3rem;
+  }
+
+  /* KEY POINT */
+  .key-point {
+    background: rgba(0,212,255,0.05);
+    border: 1px solid rgba(0,212,255,0.2);
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    margin: 0.75rem 0;
+    font-size: 0.88rem;
+    color: var(--text2);
+  }
+  .key-point strong { color: var(--accent); }
+
+  /* TABLE */
+  .data-table {
+    width: 100%; border-collapse: collapse;
+    margin: 0.75rem 0; font-size: 0.85rem;
+  }
+  .data-table th {
+    background: var(--bg);
+    color: var(--accent); font-family: var(--mono);
+    font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em;
+    padding: 0.6rem 0.75rem; text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .data-table td {
+    padding: 0.55rem 0.75rem;
+    color: var(--text2);
+    border-bottom: 1px solid rgba(31,45,69,0.5);
+  }
+  .data-table tr:hover td { background: rgba(0,212,255,0.03); }
+
+  /* QUIZ SECTION */
+  .quiz-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    max-width: 700px;
+  }
+  .quiz-question {
+    font-size: 1rem; color: var(--text);
+    margin-bottom: 1.5rem; line-height: 1.6;
+  }
+  .quiz-options { display: flex; flex-direction: column; gap: 0.6rem; }
+  .quiz-opt {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    cursor: pointer; color: var(--text2);
+    font-size: 0.9rem;
+    transition: all 0.15s;
+    text-align: left;
+  }
+  .quiz-opt:hover { border-color: var(--accent); color: var(--text); }
+  .quiz-opt.correct { border-color: var(--accent4); color: var(--accent4); background: rgba(16,185,129,0.08); }
+  .quiz-opt.wrong { border-color: #ef4444; color: #ef4444; background: rgba(239,68,68,0.08); }
+  .quiz-feedback {
+    margin-top: 1rem; padding: 0.75rem 1rem;
+    border-radius: 8px; font-size: 0.9rem; display: none;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.correct { background: rgba(16,185,129,0.1); color: var(--accent4); }
+  .quiz-feedback.wrong { background: rgba(239,68,68,0.08); color: #f87171; }
+  .quiz-nav {
+    display: flex; gap: 1rem; margin-top: 1.5rem;
+    align-items: center;
+  }
+  .btn {
+    padding: 0.6rem 1.4rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: none; color: var(--text2);
+    font-family: var(--mono); font-size: 0.8rem;
+    cursor: pointer; transition: all 0.15s;
+    text-transform: uppercase; letter-spacing: 0.07em;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.primary {
+    background: var(--accent); border-color: var(--accent);
+    color: var(--bg); font-weight: 700;
+  }
+  .btn.primary:hover { opacity: 0.9; }
+  .quiz-progress {
+    font-family: var(--mono); font-size: 0.75rem;
+    color: var(--text3); margin-left: auto;
+  }
+
+  /* SECTION HEADER */
+  .section-header {
+    margin-bottom: 2rem;
+    display: flex; align-items: flex-end; gap: 1.5rem;
+  }
+  .section-header h2 {
+    font-family: var(--display);
+    font-size: 2rem; color: var(--text);
+  }
+  .section-header .tag {
+    font-family: var(--mono); font-size: 0.7rem;
+    color: var(--text3); text-transform: uppercase; letter-spacing: 0.1em;
+    margin-bottom: 0.3rem;
+  }
+
+  /* DIAGRAM */
+  .diagram {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin: 0.75rem 0;
+    display: flex; align-items: center; justify-content: center;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+  .dia-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.5rem 0.9rem;
+    font-family: var(--mono); font-size: 0.78rem;
+    color: var(--text); text-align: center;
+    min-width: 80px;
+  }
+  .dia-arrow {
+    color: var(--accent); font-size: 1.2rem; padding: 0 0.5rem;
+  }
+  .dia-arrow-down {
+    color: var(--accent); font-size: 1.2rem;
+    display: block; text-align: center; margin: 0.25rem 0;
+  }
+
+  /* GLOSSARY */
+  .glossary-item {
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 0;
+  }
+  .glossary-item dt {
+    font-family: var(--mono); font-size: 0.85rem;
+    color: var(--accent); font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+  .glossary-item dd { color: var(--text2); font-size: 0.88rem; }
+
+  /* FOOTER */
+  footer {
+    margin-top: 4rem;
+    border-top: 1px solid var(--border);
+    padding: 2rem;
+    text-align: center;
+    font-family: var(--mono); font-size: 0.75rem;
+    color: var(--text3);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .topic-card { animation: fadeUp 0.4s ease both; }
+  .topic-card:nth-child(1) { animation-delay: 0.05s; }
+  .topic-card:nth-child(2) { animation-delay: 0.1s; }
+  .topic-card:nth-child(3) { animation-delay: 0.15s; }
+  .topic-card:nth-child(4) { animation-delay: 0.2s; }
+  .topic-card:nth-child(5) { animation-delay: 0.25s; }
+  .topic-card:nth-child(6) { animation-delay: 0.3s; }
+
+  .badge {
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    font-family: var(--mono); font-size: 0.65rem;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    margin-left: 0.5rem;
+  }
+  .badge-exam { background: rgba(239,68,68,0.15); color: #f87171; }
+  .badge-calc { background: rgba(245,158,11,0.15); color: var(--accent5); }
+
+  @media (max-width: 600px) {
+    nav { display: none; }
+    .topics-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 2.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">SYS<span>ENG</span> // VCE Units 1 & 2</div>
+  <nav>
+    <button class="active" onclick="showTab('overview')">Overview</button>
+    <button onclick="showTab('systems')">Systems</button>
+    <button onclick="showTab('mechanical')">Mechanical</button>
+    <button onclick="showTab('electrical')">Electrical</button>
+    <button onclick="showTab('design')">Design</button>
+    <button onclick="showTab('calcs')">Formulas</button>
+    <button onclick="showTab('quiz')">Quiz</button>
+    <button onclick="showTab('glossary')">Glossary</button>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="hero-label">VCE Victoria — Systems Engineering</div>
+  <h1>Units 1 & 2<br><em>Exam Revision</em></h1>
+  <p>Everything you need for the Units 1 & 2 exam — systems theory, mechanical & electrical components, design processes, calculations, and practice questions.</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="num">11</div><div class="lbl">Topic Areas</div></div>
+    <div class="stat"><div class="num">60+</div><div class="lbl">Key Concepts</div></div>
+    <div class="stat"><div class="num">30</div><div class="lbl">Quiz Questions</div></div>
+    <div class="stat"><div class="num">25+</div><div class="lbl">Formulas</div></div>
+  </div>
+</div>
+
+<div class="search-wrap">
+  <div class="search-box">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Search topics, terms, formulas..." oninput="searchContent(this.value)">
+  </div>
+</div>
+
+<div class="section-tabs">
+  <div class="tab-group">
+    <button class="tab-btn active" onclick="switchSection('overview', this)">Overview</button>
+    <button class="tab-btn" onclick="switchSection('systems', this)">Systems Theory</button>
+    <button class="tab-btn" onclick="switchSection('mechanical', this)">Mechanical</button>
+    <button class="tab-btn" onclick="switchSection('electrical', this)">Electrical</button>
+    <button class="tab-btn" onclick="switchSection('design', this)">Design Process</button>
+    <button class="tab-btn" onclick="switchSection('calcs', this)">Formulas & Calcs</button>
+    <button class="tab-btn" onclick="switchSection('quiz', this)">Practice Quiz</button>
+    <button class="tab-btn" onclick="switchSection('glossary', this)">Glossary</button>
+  </div>
+
+  <!-- OVERVIEW -->
+  <div id="section-overview" class="content-section active">
+    <div class="section-header">
+      <div>
+        <div class="tag">Start Here</div>
+        <h2>Unit 1 & 2 At a Glance</h2>
+      </div>
+    </div>
+    <div class="topics-grid">
+
+      <div class="topic-card" style="--card-accent: #00d4ff" onclick="toggleCard(this)">
+        <div class="card-header">
+          <div class="card-icon">⚙️</div>
+          <div class="card-title">Systems Theory</div>
+          <div class="card-toggle">▶</div>
+        </div>
+        <div class="card-body">
+          <p>A <strong>system</strong> is a collection of parts joined together to perform a function. Every system has an <strong>input</strong>, a <strong>process</strong>, and an <strong>output</strong>.</p>
+          <h4>Key Concepts</h4>
+          <ul>
+            <li>Open loop vs Closed loop systems</li>
+            <li>System hierarchy and sub-systems</li>
+            <li>Energy transformations (electrical, mechanical, thermal, etc.)</li>
+            <li>IPO (Input-Process-Output) diagrams</li>
+          </ul>
+          <div class="key-point"><strong>Closed loop</strong> systems use feedback to adjust or shut off the system automatically (e.g. a kettle). <strong>Open loop</strong> systems do not (e.g. a toaster).</div>
+        </div>
+      </div>
+
+      <div class="topic-card" style="--card-accent: #ff6b35" onclick="toggleCard(this)">
+        <div class="card-header">
+          <div class="card-icon">🔩</div>
+          <div class="card-title">Mechanical Systems</div>
+          <div class="card-toggle">▶</div>
+        </div>
+        <div class="card-body">
+          <p>Mechanical systems convert or transfer <strong>force and motion</strong>. Unit 1 focuses on mechanical design projects using gears, levers, pulleys, and more.</p>
+          <h4>Core Topics</h4>
+          <ul>
+            <li>Simple machines: levers, pulleys, screws, wedges, wheels</li>
+            <li>Gears, belts, chains, and sprockets</li>
+            <li>Cams, cranks, and linkages</li>
+            <li>Mechanical advantage and velocity ratio</li>
+            <li>Efficiency, work, force, and motion types</li>
+            <li>Hydraulics and pneumatics</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="topic-card" style="--card-accent: #7c3aed" onclick="toggleCard(this)">
+        <div class="card-header">
+          <div class="card-icon">⚡</div>
+          <div class="card-title">Electrotechnologic Systems</div>
+          <div class="card-toggle">▶</div>
+        </div>
+        <div class="card-body">
+          <p>Unit 2 covers electrical and electronic systems. Students design and build circuits using components such as resistors, capacitors, transistors, and microcontrollers.</p>
+          <h4>Core Topics</h4>
+          <ul>
+            <li>Ohm's Law, series & parallel circuits</li>
+            <li>Resistors, capacitors, diodes, transistors</li>
+            <li>Switches, relays, motors, solenoids</li>
+            <li>Input transducers (sensors)</li>
+            <li>Microcontrollers and integrated circuits</li>
+            <li>PCBs and prototyping</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="topic-card" style="--card-accent: #10b981" onclick="toggleCard(this)">
+        <div class="card-header">
+          <div class="card-icon">📐</div>
+          <div class="card-title">Design Process</div>
+          <div class="card-toggle">▶</div>
+        </div>
+        <div class="card-body">
+          <p>The <strong>Systems Engineering Process</strong> is a structured approach to solving engineering problems. It is iterative and non-linear.</p>
+          <h4>Steps</h4>
+          <ul>
+            <li>Identifying a problem</li>
+            <li>Investigating and defining (research, design brief)</li>
+            <li>Generating and designing (concepts, sketches)</li>
+            <li>Producing and implementing (build)</li>
+            <li>Evaluating (testing against criteria)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="topic-card" style="--card-accent: #f59e0b" onclick="toggleCard(this)">
+        <div class="card-header">
+          <div class="card-icon">📊</div>
+          <div class="card-title">Project Management</div>
+          <div class="card-toggle">▶</div>
+        </div>
+        <div class="card-body">
+          <p>Engineers use structured tools to plan and manage their projects within time and resource constraints.</p>
+          <h4>Tools & Concepts</h4>
+          <ul>
+            <li>Work plans and timelines</li>
+            <li>Gantt charts — visual scheduling of tasks</li>
+            <li>Milestones and development maturity levels</li>
+            <li>Teamwork and collaboration skills</li>
+          </ul>
+          <div class="key-point">A <strong>Gantt chart</strong> shows tasks on a timeline with bars indicating duration, dependencies, and progress.</div>
+        </div>
+      </div>
+
+      <div class="topic-card" style="--card-accent: #06b6d4" onclick="toggleCard(this)">
+        <div class="card-header">
+          <div class="card-icon">🔬</div>
+          <div class="card-title">Diagnostics & Testing</div>
+          <div class="card-toggle">▶</div>
+        </div>
+        <div class="card-body">
+          <p>After building a system, engineers must test, diagnose faults, and calibrate their systems.</p>
+          <h4>Key Areas</h4>
+          <ul>
+            <li>Diagnostic tools (multimeters, oscilloscopes)</li>
+            <li>Fault finding techniques (half-split, substitution)</li>
+            <li>Calibration and tuning</li>
+            <li>System level diagnostics</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SYSTEMS THEORY -->
+  <div id="section-systems" class="content-section">
+    <div class="section-header">
+      <div>
+        <div class="tag">Topic Area 1</div>
+        <h2>Systems Theory</h2>
+      </div>
+    </div>
+    <div class="topics-grid">
+
+      <div class="topic-card" style="--card-accent: #00d4ff" onclick="toggleCard(this)">
+        <div class="card-header">
+          <div class="card-icon">📦</div>
+          <div class="card-title">What is a System?</div>
+          <div class="card-toggle">▶</div>
+        </div>
+        <div class="card-body">
+          <p>A <strong>system</strong> is a collection of parts joined together to perform a specific function or purpose. Every engineering system has an input, a process, and an output.</p>
+          <h4>Types of Systems</h4>
+          <ul>
+            <li><strong>Mechanical systems</strong> — input is force or motion (e.g. bicycle, water pump)</li>
+            <li><strong>Electronic systems</strong> — input/output are electrical signals (e.g. motion sensor light)</li>
+            <li><strong>Integrated systems</strong> — combination of mechanical and electronic (e.g. car, robot)</li>
+          </ul>
+          <h4>Sub-systems</h4>
+          <p>Most systems contain <strong>sub-systems</strong> — smaller systems within the larger system. Example: a car has a fuel sub-system, electrical sub-system, braking sub-system, etc.</p>
+          <div class="key-point"><strong>Key exam tip:</strong> When asked to identify sub-systems, think about distinct groups of components that perform a specific function within the whole.</div>
+        </div>
+      </div>
+
+      <div class="topic-card" style="--card-accent: #00d4ff" onclick="toggleCard(this)">
+        <div class="card-header">
+          <div class="card-icon">🏗️</div>
+          <div class="card-title">System Hierarchy</div>
+          <div class="card-toggle">▶</div>
+        </div>
+        <div class="card-body">
+          <p>Systems are organised in a <strong>hierarchy</strong> from the overall system down to individual components.</p>
+          <table class="data-table">
+            <thead><tr><th>Level</th><th>Example (Car)</th></tr></thead>
+            <tbody>
+              <tr><td>System</td><td>The entire car</td></tr>
+              <tr><td>Sub-system</td><td>Engine, braking, electrical</td></tr>
+              <tr><td>Assembly</td><td>Cylinder block, brake caliper</td></tr>
+              <tr><td>Component</td><td>Piston, brake pad, bolt</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="topic-card" style="--card-accent: #00d4ff" onclick="toggleCard(this)">
+        <div class="card-header">
+          <div class="card-icon">🔄</div>
+          <div class="card-title">Open & Closed Loop Systems <span class="badge badge-exam">Exam</span></div>
+          <div class="card-toggle">▶</div>
+        </div>
+        <div class="card-body">
+          <h4>Open Loop System</h4>
+          <p>The system runs until turned off manually or by a timer. There is <strong>no feedback</strong> — the output does not affect the input.</p>
+          <div class="diagram">
+            <div class="dia-box">Input</div>
+            <div class="dia-arrow">→</div>
+            <div class="dia-box">Process</div>
+            <div class="dia-arrow">→</div>
+            <div class="dia-box">Output</div>
+          </div>
+          <p><em>Examples: toaster, ceiling fan, microwave (with timer only)</em></p>
+
+          <h4>Closed Loop System</h4>
+          <p>The system uses <strong>feedback</strong> to monitor its own output and adjust or shut off automatically when a set point is reached.</p>
+          <div class="diagram" style="flex-direction: column; align-items: flex-start; gap: 0.5rem;">
+            <div style="display:flex; align-items:center; gap:0">
+              <div class="dia-box">Input</div>
+              <div class="dia-arrow">→</div>
+              <div class="dia-box">Process</div>
+              <div class="dia-arrow">→</div>
+              <div class="dia-box">Output</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:0; margin-left:4rem">
+              <div class="dia-arrow" style="transform:rotate(90deg)">→</div>
+              <div style="font-family:var(--mono);font-size:0.75rem;color:var(--text3);margin:0 0.5rem">Feedback</div>
+              <div class="dia-arrow" style="transform:rotate(180deg)">→</div>
+            </div>
+          </div>
+          <p><em>Examples: kettle (detects boiling), split-system aircon (detects room temp), sensor dryer (detects humidity)</em></p>
+          <div class="key-point"><strong>Don't be tricked!</strong> Automatic doors seem closed loop but they're open loop — they open based on constant sensor input, not feedback from the door's own position after moving.</div>
+        </div>
+      </div>
+
+      <div class="topic-card" style="--card-accent: #00d4ff" onclick="toggleCard(this)">
+        <div class="card-header">
+          <div class="card-icon">⚡</div>
+          <div class="card-title">Energy & Transformations</div>
+          <div class="card-toggle">▶</div>
+        </div>
+        <div class="card-body">
+          <p>Energy cannot be created or destroyed — it is <strong>transformed</strong> from one form to another. In systems engineering, we trace how energy changes through a system.</p>
+          <h4>Energy Types</h4>
+          <ul>
+            <li>Kinetic (movement), Potential (stored), Thermal (heat)</li>
+            <li>Electrical, Chemical, Light (radiant), Sound</li>
+          </ul>
+          <h4>Examples of Transformation</h4>
+          <table class="data-table">
+            <thead><tr><th>Device</th><th>Input Energy</th><th>Output Energy</th></tr></thead>
+            <tbody>
+              <tr><td>Electric motor</td><td>Electrical</td><td>Kinetic (mechanical)</td></tr>
+              <tr><td>Solar panel</td><td>Light</td><td>Electrical</td></tr>
+              <tr><td>Speaker</td><td>Electrical</td><td>Sound</td></tr>
+              <tr><td>Battery</td><td>Chemical</td><td>Electrical</td></tr>
+              <tr><td>Toaster</td><td>Electrical</td><td>Thermal + Light</td></tr>
+            </tbody>
+          </table>
+          <div class="key-point">All real systems lose some energy as <strong>waste heat</strong> due to friction and resistance. This reduces efficiency.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MECHANICAL SYSTEMS -->
+  <div id="section-mechanical" class="content-section">
+    <div class="section-header">
+      <div>
+        <div class="tag">Unit 1</div>
+        <h2>Mechanical Systems</h2>
+      </div>
+    </div>
+    <div class="topics-grid">
+
+      <div class="topic-card" style="--card-accent: #ff6b35" onclick="toggleCard(this)">
+        <div class="card-header">
+          <div class="card-icon">💪</div>
+          <div class="card-title">Forces <span class="badge badge-exam">Exam</span></div>
+          <div class="card-toggle">▶</div>
+        </div>
+        <div class="card-body">
+          <p>A <strong>force</strong> is a push or pull that can change the motion, shape or direction of an object. Measured in Newtons (N).</p>
+          <h4>Types of Forces</h4>
+          <ul>
+            <li><strong>Tension</strong> — pulling force along a rope/cable</li>
+            <li><strong>Compression</strong> — squeezing/pushing force</li>
+            <li><strong>Torsion</strong> — twisting force</li>
+            <li><strong>Shear</strong> — forces acting in opposite directions along parallel lines</li>
+            <li><strong>Bending</strong> — combination of tension and compression</li>
+            <li><strong>Gravity</strong> — downward pull due to mass</li>
+            <li><strong>Friction</strong> — resistance force between surfaces</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="topic-card" style="--card-accent: #ff6b35" onclick="toggleCard(this)">
+        <div class="card-header">
+          <div class="card-icon">🏋️</div>
+          <div class="card-title">Mechanical Advantage <span class="badge badge-calc">Calc</span></div>
+          <div class="card-toggle">▶</div>
+        </div>
+        <div class="card-body">
+          <p><strong>Mechanical Advantage (MA)</strong> tells you how much a machine multiplies force.</p>
+          <div class="formula-box">
+            <div class="label">Mechanical Advantage</div>
+            MA = Load Force ÷ Effort Force
+          </div>
+          <div class="formula-box">
+            <div class="label">Velocity Ratio (VR)</div>
+            VR = Distance moved by effort ÷ Distance moved by load
+          </div>
+          <div class="formula-box">
+            <div class="label">Efficiency</div>
+            Efficiency (%) = (MA ÷ VR) × 100
+          </div>
+          <div class="key-point">If MA > 1: force is multiplied (easier to lift). If MA < 1: speed is multiplied (faster movement, requires more effort).</div>
+        </div>
+      </div>
+
+      <div class="topic-card" style="--card-accent: #ff6b35" onclick="toggleCard(this)">
+        <div class="card-header">
+          <div class="card-icon">⚖️</div>
+          <div class="card-title">Levers <span class="badge badge-exam">Exam</span></div>
+          <div class="card-toggle">▶</div>
+        </div>
+        <div class="card-body">
+          <p>A lever is a rigid bar that pivots around a <strong>fulcrum</strong>. There are three classes based on the positions of the effort, load, and fulcrum.</p>
+          <table class="data-table">
+            <thead><tr><th>Class</th><th>Arrangement</th><th>Example</th></tr></thead>
+            <tbody>
+              <tr><td>1st</td><td>Fulcrum between effort & load</td><td>Seesaw, crowbar, scissors</td></tr>
+              <tr><td>2nd</td><td>Load between fulcrum & effort</td><td>Wheelbarrow, nutcracker</td></tr>
+              <tr><td>3rd</td><td>Effort between fulcrum & load</td><td>Tweezers, fishing rod, tongs</td></tr>
+            </tbody>
+          </table>
+          <div class="formula-box">
+            <div class="label">Lever Principle (Moments)</div>
+            Effort × Effort arm = Load × Load arm
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-card" style="--card-accent: #ff6b35" onclick="toggleCard(this)">
+        <div class="card-header">
+          <div class="card-icon">🎡</div>
+          <div class="card-title">Gears & Gear Types</div>
+          <div class="card-toggle">▶</div>
+        </div>
+        <div class="card-body">
+          <p>Gears transmit rotational motion and torque between shafts. They can change speed, direction, and force.</p>
+          <h4>Types of Gears</h4>
+          <ul>
+            <li><strong>Spur gear</strong> — straight teeth, parallel shafts, common</li>
+            <li><strong>Helical gear</strong> — angled teeth, quieter, stronger</li>
+            <li><strong>Bevel gear</strong> — conical shape, transfers motion between perpendicular shafts</li>
+            <li><strong>Worm gear</strong> — high reduction ratio, non-reversible (self-locking)</li>
+            <li><strong>Rack and pinion</strong> — converts rotational to linear motion</li>
+          </ul>
+          <div class="formula-box">
+            <div class="label">Gear Ratio (VR for gears)</div>
+            Gear Ratio = Driven teeth ÷ Driver teeth<br>
+            OR = Driver speed ÷ Driven speed
+          </div>
+          <div class="key-point">If driven gear has MORE teeth than driver: output is <strong>slower</strong> but has more <strong>torque</strong>. If fewer teeth: output is <strong>faster</strong>.</div>
+        </div>
+      </div>
+
+      <div class="topic-card" style="--card-accent: #ff6b35" onclick="toggleCard(this)">
+        <div class="card-header">
+          <div class="card-icon">🪂</div>
+          <div class="card-title">Pulleys</div>
+          <div class="card-toggle">▶</div>
+        </div>
+        <div class="card-body">
+          <p>Pulleys change the direction of force and/or multiply force using ropes or cables and wheels.</p>
+          <h4>Types</h4>
+          <ul>
+            <li><strong>Fixed pulley</strong> — changes direction only, MA = 1</li>
+            <li><strong>Moveable pulley</strong> — MA = 2 (halves the effort needed)</li>
+            <li><strong>Block and tackle</strong> — multiple pulleys, MA = number of rope sections supporting load</li>
+          </ul>
+          <div class="formula-box">
+            <div class="label">Pulley VR</div>
+            VR = Number of rope sections supporting the load
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-card" style="--card-accent: #ff6b35" onclick="toggleCard(this)">
+        <div class="card-header">
+          <div class="card-icon">🔀</div>
+          <div class="card-title">Types of Motion</div>
+          <div class="card-toggle">▶</div>
+        </div>
+        <div class="card-body">
+          <h4>Four Types of Motion</h4>
+          <ul>
+            <li><strong>Linear (Translational)</strong> — movement in a straight line (e.g. a train)</li>
+            <li><strong>Rotary (Rotational)</strong> — movement in a circle around an axis (e.g. wheel, gear)</li>
+            <li><strong>Oscillating</strong> — back-and-forth rotary motion through an arc (e.g. pendulum clock)</li>
+            <li><strong>Reciprocating</strong> — back-and-forth linear motion (e.g. piston, saw blade)</li>
+          </ul>
+          <h4>Motion Conversion Mechanisms</h4>
+          <table class="data-table">
+            <thead><tr><th>Mechanism</th><th>Converts</th></tr></thead>
+            <tbody>
+              <tr><td>Crank & slider</td><td>Rotary → Reciprocating</td></tr>
+              <tr><td>Cam & follower</td><td>Rotary → Reciprocating/Oscillating</td></tr>
+              <tr><td>Rack & pinion</td><td>Rotary → Linear</td></tr>
+              <tr><td>Worm gear</td><td>Rotary (direction change) + reduction</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="topic-card" style="--card-accent: #ff6b35" onclick="toggleCard(this)">
+        <div class="card-header">
+          <div class="card-icon">💧</div>
+          <div class="card-title">Hydraulics & Pneumatics</div>
+          <div class="card-toggle">▶</div>
+        </div>
+        <div class="card-body">
+          <p><strong>Hydraulics</strong> use <em>liquid</em> (usually oil) under pressure to transmit force. <strong>Pneumatics</strong> use <em>compressed air or gas</em>.</p>
+          <table class="data-table">
+            <thead><tr><th></th><th>Hydraulics</th><th>Pneumatics</th></tr></thead>
+            <tbody>
+              <tr><td>Fluid</td><td>Liquid (oil)</td><td>Gas (air)</td></tr>
+              <tr><td>Compressibility</td><td>Incompressible</td><td>Compressible</td></tr>
+              <tr><td>Force</td><td>Very high forces</td><td>Moderate forces</td></tr>
+              <tr><td>Speed</td><td>Slower, precise</td><td>Faster</td></tr>
+              <tr><td>Examples</td><td>Car brakes, forklift</td><td>Pneumatic tools, bus doors</td></tr>
+            </tbody>
+          </table>
+          <div class="formula-box">
+            <div class="label">Pascal's Law — Hydraulic Force</div>
+            Pressure = Force ÷ Area<br>
+            P = F / A
+          </div>
+          <div class="key-point">Pascal's Law: pressure applied to a confined fluid is transmitted equally in all directions. A small force on a small piston can lift a large load on a large piston.</div>
+        </div>
+      </div>
+
+      <div class="topic-card" style="--card-accent: #ff6b35" onclick="toggleCard(this)">
+        <div class="card-header">
+          <div class="card-icon">💼</div>
+          <div class="card-title">Work & Efficiency <span class="badge badge-calc">Calc</span></div>
+          <div class="card-toggle">▶</div>
+        </div>
+        <div class="card-body">
+          <div class="formula-box">
+            <div class="label">Work</div>
+            W = F × d<br>
+            (Work = Force × Distance) — measured in Joules (J)
+          </div>
+          <div class="formula-box">
+            <div class="label">Power</div>
+            P = W ÷ t = F × v<br>
+            (Power = Work ÷ Time) — measured in Watts (W)
+          </div>
+          <div class="formula-box">
+            <div class="label">Efficiency</div>
+            η = (Useful output energy ÷ Total input energy) × 100%
+          </div>
+          <div class="key-point">A machine with 80% efficiency means 20% of the input energy is lost (usually as heat from friction).</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ELECTRICAL SYSTEMS -->
+  <div id="section-electrical" class="content-section">
+    <div class="section-header">
+      <div>
+        <div class="tag">Unit 2</div>
+        <h2>Electrotechnologic Systems</h2>
+      </div>
+    </div>
+    <div class="topics-grid">
+
+      <div class="topic-card" style="--card-accent: #7c3aed" onclick="toggleCard(this)">
+        <div class="card-header">
+          <div class="card-icon">📏</div>
+          <div class="card-title">Ohm's Law <span class="badge badge-calc">Calc</span></div>
+          <div class="card-toggle">▶</div>
+        </div>
+        <div class="card-body">
+          <div class="formula-box">
+            <div class="label">Ohm's Law</div>
+            V = I × R<br>
+            Voltage (V) = Current (A) × Resistance (Ω)
+          </div>
+          <div class="formula-box">
+            <div class="label">Power</div>
+            P = V × I = I² × R = V² ÷ R
+          </div>
+          <h4>Units to Remember</h4>
+          <table class="data-table">
+            <thead><tr><th>Quantity</th><th>Symbol</th><th>Unit</th></tr></thead>
+            <tbody>
+              <tr><td>Voltage</td><td>V</td><td>Volts (V)</td></tr>
+              <tr><td>Current</td><td>I</td><td>Amperes / Amps (A)</td></tr>
+              <tr><td>Resistance</td><td>R</td><td>Ohms (Ω)</td></tr>
+              <tr><td>Power</td><td>P</td><td>Watts (W)</td></tr>
+              <tr><td>Capacitance</td><td>C</td><td>Farads (F)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="topic-card" style="--card-accent: #7c3aed" onclick="toggleCard(this)">
+        <div class="card-header">
+          <div class="card-icon">🔗</div>
+          <div class="card-title">Series & Parallel Circuits <span class="badge badge-exam">Exam</span></div>
+          <div class="card-toggle">▶</div>
+        </div>
+        <div class="card-body">
+          <h4>Series Circuit</h4>
+          <ul>
+            <li>Components connected in a single path</li>
+            <li>Same current flows through all components</li>
+            <li>Voltage is shared across components</li>
+            <li>Total resistance: R<sub>T</sub> = R₁ + R₂ + R₃</li>
+            <li>If one component fails, the whole circuit breaks</li>
+          </ul>
+          <h4>Parallel Circuit</h4>
+          <ul>
+            <li>Components on separate branches</li>
+            <li>Same voltage across all branches</li>
+            <li>Current is split between branches</li>
+            <li>Total resistance: 1/R<sub>T</sub> = 1/R₁ + 1/R₂ + 1/R₃</li>
+            <li>If one component fails, others still work</li>
+          </ul>
+          <div class="key-point">House wiring uses <strong>parallel circuits</strong> — so appliances can be switched independently and run at mains voltage.</div>
+        </div>
+      </div>
+
+      <div class="topic-card" style="--card-accent: #7c3aed" onclick="toggleCard(this)">
+        <div class="card-header">
+          <div class="card-icon">🎛️</div>
+          <div class="card-title">Resistors</div>
+          <div class="card-toggle">▶</div>
+        </div>
+        <div class="card-body">
+          <p>Resistors oppose the flow of current and are used to control voltage and current in circuits.</p>
+          <h4>Types</h4>
+          <ul>
+            <li><strong>Fixed resistor</strong> — set resistance value</li>
+            <li><strong>Variable resistor (potentiometer/rheostat)</strong> — adjustable resistance</li>
+            <li><strong>Thermistor (NTC)</strong> — resistance decreases as temperature increases</li>
+            <li><strong>LDR (Light Dependent Resistor)</strong> — resistance decreases as light increases</li>
+          </ul>
+          <h4>Resistor Colour Code (mnemonic: BB ROY Great Britain Very Good Wife)</h4>
+          <table class="data-table">
+            <thead><tr><th>Colour</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Black</td><td>0</td></tr>
+              <tr><td>Brown</td><td>1</td></tr>
+              <tr><td>Red</td><td>2</td></tr>
+              <tr><td>Orange</td><td>3</td></tr>
+              <tr><td>Yellow</td><td>4</td></tr>
+              <tr><td>Green</td><td>5</td></tr>
+              <tr><td>Blue</td><td>6</td></tr>
+              <tr><td>Violet</td><td>7</td></tr>
+              <tr><td>Grey</td><td>8</td></tr>
+              <tr><td>White</td><td>9</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="topic-card" style="--card-accent: #7c3aed" onclick="toggleCard(this)">
+        <div class="card-header">
+          <div class="card-icon">⚡</div>
+          <div class="card-title">Capacitors</div>
+          <div class="card-toggle">▶</div>
+        </div>
+        <div class="card-body">
+          <p>A <strong>capacitor</strong> stores electrical charge and energy in an electric field. They are used for filtering, timing, and power smoothing.</p>
+          <h4>Key Facts</h4>
+          <ul>
+            <li>Measured in Farads (F), typically microfarads (µF) or picofarads (pF)</li>
+            <li>Block DC, allow AC to pass (in AC circuits)</li>
+            <li>Used in: power supply smoothing, RC timing circuits, coupling/decoupling</li>
+          </ul>
+          <h4>Types</h4>
+          <ul>
+            <li><strong>Electrolytic</strong> — polarised, large capacitance, must be connected correctly (+/-)</li>
+            <li><strong>Ceramic/Film</strong> — non-polarised, small capacitance, general purpose</li>
+          </ul>
+          <div class="formula-box">
+            <div class="label">RC Time Constant</div>
+            τ = R × C (seconds)
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-card" style="--card-accent: #7c3aed" onclick="toggleCard(this)">
+        <div class="card-header">
+          <div class="card-icon">🔀</div>
+          <div class="card-title">Diodes & Transistors</div>
+          <div class="card-toggle">▶</div>
+        </div>
+        <div class="card-body">
+          <h4>Diodes</h4>
+          <p>A diode allows current to flow in one direction only (from anode to cathode). Uses: rectification, LEDs, protection circuits.</p>
+          <ul>
+            <li><strong>LED</strong> — emits light when forward biased</li>
+            <li><strong>Rectifier diode</strong> — converts AC to DC</li>
+            <li><strong>Zener diode</strong> — voltage regulation (allows reverse current at specific voltage)</li>
+          </ul>
+          <h4>Transistors</h4>
+          <p>A transistor acts as an electronic <strong>switch or amplifier</strong>. Small base current controls large collector current.</p>
+          <ul>
+            <li><strong>NPN transistor</strong> — current flows when base is HIGH</li>
+            <li><strong>PNP transistor</strong> — current flows when base is LOW</li>
+            <li>Three terminals: Base (B), Collector (C), Emitter (E)</li>
+          </ul>
+          <div class="key-point">In digital circuits, transistors operate as switches: fully ON (saturated) or fully OFF (cut-off).</div>
+        </div>
+      </div>
+
+      <div class="topic-card" style="--card-accent: #7c3aed" onclick="toggleCard(this)">
+        <div class="card-header">
+          <div class="card-icon">🎮</div>
+          <div class="card-title">Microcontrollers</div>
+          <div class="card-toggle">▶</div>
+        </div>
+        <div class="card-body">
+          <p>A <strong>microcontroller</strong> is a small computer on a single chip containing a processor, memory, and programmable I/O pins.</p>
+          <h4>Common Examples</h4>
+          <ul>
+            <li><strong>Arduino</strong> — popular open-source platform, uses C++</li>
+            <li><strong>Raspberry Pi</strong> — more powerful, runs a full OS</li>
+            <li><strong>PIC microcontrollers</strong> — used in industrial applications</li>
+          </ul>
+          <h4>Key Concepts</h4>
+          <ul>
+            <li><strong>Digital I/O</strong> — pins are either HIGH (5V) or LOW (0V)</li>
+            <li><strong>Analog input</strong> — reads voltage values (0-5V → 0-1023 on Arduino)</li>
+            <li><strong>PWM</strong> — Pulse Width Modulation, simulates analog output</li>
+            <li><strong>Sensors → Microcontroller → Actuators</strong> — typical control flow</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="topic-card" style="--card-accent: #7c3aed" onclick="toggleCard(this)">
+        <div class="card-header">
+          <div class="card-icon">🔌</div>
+          <div class="card-title">Motors, Relays & Transformers</div>
+          <div class="card-toggle">▶</div>
+        </div>
+        <div class="card-body">
+          <h4>Motors</h4>
+          <ul>
+            <li><strong>DC motor</strong> — runs on DC, speed controlled by voltage</li>
+            <li><strong>Servo motor</strong> — precise position control using PWM</li>
+            <li><strong>Stepper motor</strong> — precise incremental rotation (steps)</li>
+            <li><strong>AC induction motor</strong> — common in appliances, runs on AC</li>
+          </ul>
+          <h4>Relays</h4>
+          <p>A relay is an electrically operated switch. A small control current activates an electromagnet that switches a larger circuit. Used to control high-power loads from low-power signals.</p>
+          <h4>Transformers</h4>
+          <p>Transformers change AC voltage levels using electromagnetic induction.</p>
+          <div class="formula-box">
+            <div class="label">Transformer Ratio</div>
+            V₁/V₂ = N₁/N₂<br>
+            (Primary voltage / Secondary voltage = Primary turns / Secondary turns)
+          </div>
+          <ul>
+            <li><strong>Step-up transformer</strong> — increases voltage (N₂ > N₁)</li>
+            <li><strong>Step-down transformer</strong> — decreases voltage (N₂ < N₁)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="topic-card" style="--card-accent: #7c3aed" onclick="toggleCard(this)">
+        <div class="card-header">
+          <div class="card-icon">🔦</div>
+          <div class="card-title">Input Transducers (Sensors)</div>
+          <div class="card-toggle">▶</div>
+        </div>
+        <div class="card-body">
+          <p>An <strong>input transducer</strong> converts a physical quantity into an electrical signal.</p>
+          <table class="data-table">
+            <thead><tr><th>Sensor</th><th>Detects</th><th>Type</th></tr></thead>
+            <tbody>
+              <tr><td>LDR</td><td>Light intensity</td><td>Resistance varies</td></tr>
+              <tr><td>Thermistor</td><td>Temperature</td><td>Resistance varies</td></tr>
+              <tr><td>Microphone</td><td>Sound pressure</td><td>Voltage varies</td></tr>
+              <tr><td>PIR sensor</td><td>Infrared/movement</td><td>Digital output</td></tr>
+              <tr><td>Ultrasonic</td><td>Distance</td><td>Pulse timing</td></tr>
+              <tr><td>Potentiometer</td><td>Position/angle</td><td>Voltage divider</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- DESIGN PROCESS -->
+  <div id="section-design" class="content-section">
+    <div class="section-header">
+      <div>
+        <div class="tag">Core Theory</div>
+        <h2>Design Process & Methodology</h2>
+      </div>
+    </div>
+    <div class="topics-grid">
+
+      <div class="topic-card" style="--card-accent: #10b981" onclick="toggleCard(this)">
+        <div class="card-header">
+          <div class="card-icon">🔁</div>
+          <div class="card-title">Systems Engineering Process <span class="badge badge-exam">Exam</span></div>
+          <div class="card-toggle">▶</div>
+        </div>
+        <div class="card-body">
+          <p>The Systems Engineering Process is an <strong>iterative, non-linear</strong> approach to solving engineering problems. You can revisit earlier stages as new information is discovered.</p>
+          <h4>Stages</h4>
+          <ul>
+            <li><strong>1. Identifying a Problem</strong> — recognise a need or opportunity</li>
+            <li><strong>2. Investigating & Defining</strong> — research, analyse existing solutions, write design brief</li>
+            <li><strong>3. Generating & Designing</strong> — brainstorm concepts, sketch, model, select best solution</li>
+            <li><strong>4. Producing & Implementing</strong> — build, create, manufacture</li>
+            <li><strong>5. Evaluating</strong> — test against criteria, reflect and improve</li>
+          </ul>
+          <div class="key-point">All stages can be revisited. Evaluation results may send you back to Generating or Investigating to improve the design.</div>
+        </div>
+      </div>
+
+      <div class="topic-card" style="--card-accent: #10b981" onclick="toggleCard(this)">
+        <div class="card-header">
+          <div class="card-icon">📄</div>
+          <div class="card-title">Design Brief & Criteria</div>
+          <div class="card-toggle">▶</div>
+        </div>
+        <div class="card-body">
+          <p>A <strong>design brief</strong> is a concise document that describes the problem, purpose, scope, and constraints of a design project.</p>
+          <h4>A Design Brief Should Include:</h4>
+          <ul>
+            <li>Statement of the problem/need</li>
+            <li>Purpose and function of the solution</li>
+            <li>Target user/stakeholder</li>
+            <li>Constraints (time, budget, materials, safety)</li>
+            <li>Evaluation criteria</li>
+          </ul>
+          <h4>Evaluation Criteria</h4>
+          <p>Criteria are the specific, measurable standards against which the final product is judged. They should be: specific, observable, and testable.</p>
+          <div class="key-point"><strong>PPPFES</strong> — common factors to consider: Performance, Physical properties, Profit/cost, Function, Ergonomics/aesthetics, Safety.</div>
+        </div>
+      </div>
+
+      <div class="topic-card" style="--card-accent: #10b981" onclick="toggleCard(this)">
+        <div class="card-header">
+          <div class="card-icon">💡</div>
+          <div class="card-title">Design Thinking</div>
+          <div class="card-toggle">▶</div>
+        </div>
+        <div class="card-body">
+          <p><strong>Design Thinking</strong> is a human-centred approach to innovation focusing on understanding the user's needs.</p>
+          <h4>5 Stages of Design Thinking</h4>
+          <ul>
+            <li><strong>Empathise</strong> — understand users' needs, feelings, experiences</li>
+            <li><strong>Define</strong> — clearly state the problem from the user's perspective</li>
+            <li><strong>Ideate</strong> — generate many creative solutions</li>
+            <li><strong>Prototype</strong> — create rough models or representations</li>
+            <li><strong>Test</strong> — gather feedback and refine</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="topic-card" style="--card-accent: #10b981" onclick="toggleCard(this)">
+        <div class="card-header">
+          <div class="card-icon">🌱</div>
+          <div class="card-title">Ethical & Accessible Design</div>
+          <div class="card-toggle">▶</div>
+        </div>
+        <div class="card-body">
+          <h4>Ethical Design</h4>
+          <p>Engineers must consider the impact of their designs on people, society, and the environment.</p>
+          <ul>
+            <li>Safety — does the product cause harm?</li>
+            <li>Environmental impact — materials, energy use, disposal</li>
+            <li>Fairness — accessible to all users regardless of background</li>
+            <li>Data privacy — if collecting user data</li>
+          </ul>
+          <h4>Accessible Design (Universal Design)</h4>
+          <p>Designing products so they can be used by as many people as possible, including those with disabilities.</p>
+          <ul>
+            <li>Equitable use, flexibility, simple operation</li>
+            <li>Perceptible information, tolerance for error</li>
+            <li>Low physical effort, size and space for approach</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="topic-card" style="--card-accent: #10b981" onclick="toggleCard(this)">
+        <div class="card-header">
+          <div class="card-icon">⚠️</div>
+          <div class="card-title">Safety & Risk Management</div>
+          <div class="card-toggle">▶</div>
+        </div>
+        <div class="card-body">
+          <p>Engineers must identify and manage risks during the design and production process.</p>
+          <h4>Risk Assessment Process</h4>
+          <ul>
+            <li><strong>Identify hazards</strong> — what could go wrong?</li>
+            <li><strong>Assess risk</strong> — how likely and how severe?</li>
+            <li><strong>Control measures</strong> — eliminate, substitute, engineer controls, admin controls, PPE</li>
+            <li><strong>Review</strong> — reassess after changes</li>
+          </ul>
+          <h4>Hierarchy of Controls (highest to lowest)</h4>
+          <ul>
+            <li>Elimination → Substitution → Engineering controls → Administrative controls → PPE</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="topic-card" style="--card-accent: #10b981" onclick="toggleCard(this)">
+        <div class="card-header">
+          <div class="card-icon">🔧</div>
+          <div class="card-title">Factors Influencing Design</div>
+          <div class="card-toggle">▶</div>
+        </div>
+        <div class="card-body">
+          <p>Designs are shaped and constrained by many factors that engineers must balance.</p>
+          <h4>Key Factors</h4>
+          <ul>
+            <li><strong>Economic</strong> — budget, cost of materials, manufacturing cost</li>
+            <li><strong>Environmental</strong> — sustainability, ecological impact, recyclability</li>
+            <li><strong>Social/Cultural</strong> — user needs, cultural values, aesthetics</li>
+            <li><strong>Legal</strong> — standards, regulations, patents, safety laws</li>
+            <li><strong>Technical</strong> — available technology, manufacturing capabilities</li>
+            <li><strong>Ethical</strong> — fairness, responsibility, doing what is right</li>
+          </ul>
+          <h4>Parameters</h4>
+          <p>Parameters are the specific limits and specifications a design must meet (dimensions, weight, power requirements, etc.)</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FORMULAS & CALCS -->
+  <div id="section-calcs" class="content-section">
+    <div class="section-header">
+      <div>
+        <div class="tag">Quick Reference</div>
+        <h2>Formulas & Calculations</h2>
+      </div>
+    </div>
+    <div class="topics-grid">
+
+      <div class="topic-card" style="--card-accent: #f59e0b" onclick="toggleCard(this)">
+        <div class="card-header">
+          <div class="card-icon">⚙️</div>
+          <div class="card-title">Mechanical Formulas</div>
+          <div class="card-toggle">▶</div>
+        </div>
+        <div class="card-body">
+          <div class="formula-box"><div class="label">Mechanical Advantage</div>MA = Load Force (F<sub>L</sub>) ÷ Effort Force (F<sub>E</sub>)</div>
+          <div class="formula-box"><div class="label">Velocity Ratio</div>VR = Distance moved by effort ÷ Distance moved by load</div>
+          <div class="formula-box"><div class="label">Efficiency</div>η (%) = (MA ÷ VR) × 100</div>
+          <div class="formula-box"><div class="label">Work Done</div>W = F × d &nbsp;&nbsp; (Joules = Newtons × metres)</div>
+          <div class="formula-box"><div class="label">Power</div>P = W ÷ t &nbsp;&nbsp; (Watts = Joules ÷ seconds)</div>
+          <div class="formula-box"><div class="label">Gear Ratio</div>GR = Driven teeth ÷ Driver teeth = N₂ ÷ N₁</div>
+          <div class="formula-box"><div class="label">Output Speed (gears)</div>ω₂ = ω₁ × (N₁ ÷ N₂)</div>
+          <div class="formula-box"><div class="label">Pressure (Hydraulics)</div>P = F ÷ A &nbsp;&nbsp; (Pascals = N ÷ m²)</div>
+          <div class="formula-box"><div class="label">Levers (Moments)</div>F₁ × d₁ = F₂ × d₂</div>
+        </div>
+      </div>
+
+      <div class="topic-card" style="--card-accent: #f59e0b" onclick="toggleCard(this)">
+        <div class="card-header">
+          <div class="card-icon">⚡</div>
+          <div class="card-title">Electrical Formulas</div>
+          <div class="card-toggle">▶</div>
+        </div>
+        <div class="card-body">
+          <div class="formula-box"><div class="label">Ohm's Law</div>V = I × R</div>
+          <div class="formula-box"><div class="label">Current</div>I = V ÷ R</div>
+          <div class="formula-box"><div class="label">Resistance</div>R = V ÷ I</div>
+          <div class="formula-box"><div class="label">Electrical Power</div>P = V × I = I² × R = V² ÷ R</div>
+          <div class="formula-box"><div class="label">Series Resistance</div>R<sub>T</sub> = R₁ + R₂ + R₃ + ...</div>
+          <div class="formula-box"><div class="label">Parallel Resistance</div>1/R<sub>T</sub> = 1/R₁ + 1/R₂ + 1/R₃</div>
+          <div class="formula-box"><div class="label">Transformer Ratio</div>V₁/V₂ = N₁/N₂ (and I₁/I₂ = N₂/N₁)</div>
+          <div class="formula-box"><div class="label">Energy</div>E = P × t &nbsp;&nbsp; (Joules = Watts × seconds)</div>
+          <div class="formula-box"><div class="label">Efficiency (Electrical)</div>η (%) = (P<sub>out</sub> ÷ P<sub>in</sub>) × 100</div>
+        </div>
+      </div>
+
+      <div class="topic-card" style="--card-accent: #f59e0b" onclick="toggleCard(this)">
+        <div class="card-header">
+          <div class="card-icon">🧮</div>
+          <div class="card-title">Worked Example — Gears</div>
+          <div class="card-toggle">▶</div>
+        </div>
+        <div class="card-body">
+          <p><strong>Q:</strong> A driver gear has 20 teeth rotating at 300 RPM. The driven gear has 60 teeth. Find the gear ratio and output speed.</p>
+          <h4>Step 1 — Gear Ratio</h4>
+          <div class="formula-box">GR = Driven ÷ Driver = 60 ÷ 20 = <strong>3:1</strong></div>
+          <h4>Step 2 — Output Speed</h4>
+          <div class="formula-box">ω₂ = ω₁ ÷ GR = 300 ÷ 3 = <strong>100 RPM</strong></div>
+          <div class="key-point">The driven gear turns 3× slower but produces 3× more torque. This is a speed-reduction / torque-multiplication arrangement.</div>
+        </div>
+      </div>
+
+      <div class="topic-card" style="--card-accent: #f59e0b" onclick="toggleCard(this)">
+        <div class="card-header">
+          <div class="card-icon">🧮</div>
+          <div class="card-title">Worked Example — Ohm's Law</div>
+          <div class="card-toggle">▶</div>
+        </div>
+        <div class="card-body">
+          <p><strong>Q:</strong> A 9V battery powers a circuit with two resistors in series: R₁ = 100Ω, R₂ = 200Ω. Find total resistance, current, and voltage across R₁.</p>
+          <h4>Step 1 — Total Resistance (Series)</h4>
+          <div class="formula-box">R<sub>T</sub> = R₁ + R₂ = 100 + 200 = <strong>300 Ω</strong></div>
+          <h4>Step 2 — Current</h4>
+          <div class="formula-box">I = V ÷ R = 9 ÷ 300 = <strong>0.03 A (30 mA)</strong></div>
+          <h4>Step 3 — Voltage across R₁</h4>
+          <div class="formula-box">V₁ = I × R₁ = 0.03 × 100 = <strong>3 V</strong></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="section-quiz" class="content-section">
+    <div class="section-header">
+      <div>
+        <div class="tag">Test Yourself</div>
+        <h2>Practice Quiz</h2>
+      </div>
+    </div>
+    <div class="quiz-wrap">
+      <div id="quiz-container"></div>
+    </div>
+  </div>
+
+  <!-- GLOSSARY -->
+  <div id="section-glossary" class="content-section">
+    <div class="section-header">
+      <div>
+        <div class="tag">Key Terms</div>
+        <h2>Glossary</h2>
+      </div>
+    </div>
+    <div style="max-width:700px">
+      <dl id="glossary-list"></dl>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  VCE Systems Engineering Units 1 & 2 — Revision Resource · Based on systems-wiki.au curriculum · Built for exam preparation
+</footer>
+
+<script>
+// ---- TAB SWITCHING ----
+function switchSection(id, btn) {
+  document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('section-' + id).classList.add('active');
+  btn.classList.add('active');
+  if (id === 'quiz') initQuiz();
+  if (id === 'glossary') renderGlossary();
+}
+function showTab(id) {
+  document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('section-' + id).classList.add('active');
+  // sync header nav buttons
+}
+function toggleCard(card) {
+  card.classList.toggle('open');
+}
+
+// ---- SEARCH ----
+function searchContent(query) {
+  if (!query.trim()) return;
+  // Show all sections visible
+  const q = query.toLowerCase();
+  document.querySelectorAll('.topic-card').forEach(card => {
+    const text = card.innerText.toLowerCase();
+    card.style.display = text.includes(q) ? '' : 'none';
+    if (text.includes(q)) card.classList.add('open');
+  });
+  document.querySelectorAll('.content-section').forEach(s => s.classList.add('active'));
+  if (!query.trim()) {
+    document.querySelectorAll('.topic-card').forEach(c => c.style.display = '');
+    document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+    document.getElementById('section-overview').classList.add('active');
+  }
+}
+
+// ---- QUIZ ----
+const questions = [
+  { q: "What is the key difference between an open loop and closed loop system?", opts: ["Open loop systems use more energy", "Closed loop systems use feedback to self-regulate", "Open loop systems are more reliable", "Closed loop systems are always digital"], ans: 1, exp: "Closed loop systems feed output data back into the system to adjust operation. A kettle is closed loop — it detects boiling temperature and shuts off automatically." },
+  { q: "A driver gear has 40 teeth and meshes with a driven gear with 20 teeth. What is the gear ratio and effect?", opts: ["2:1 — output is slower", "0.5:1 — output is slower", "2:1 — output is faster (speed increase)", "1:2 — no change"], ans: 2, exp: "GR = Driven ÷ Driver = 20 ÷ 40 = 0.5. The driven gear turns twice as fast as the driver. This is a speed-increase arrangement." },
+  { q: "A circuit has a 12V supply and a single 60Ω resistor. What current flows?", opts: ["720 A", "5 A", "0.2 A", "0.5 A"], ans: 2, exp: "I = V ÷ R = 12 ÷ 60 = 0.2 A. Always use I = V/R from Ohm's Law." },
+  { q: "Which lever class has the fulcrum between the effort and load?", opts: ["1st class", "2nd class", "3rd class", "4th class"], ans: 0, exp: "1st class levers have the Fulcrum in the Middle (FML: Fulcrum-Middle-Load is wrong — F between E and L). Examples: seesaw, crowbar, scissors." },
+  { q: "What does an NTC thermistor do as temperature increases?", opts: ["Resistance increases", "Resistance decreases", "Voltage increases", "Current decreases"], ans: 1, exp: "NTC = Negative Temperature Coefficient. As temperature rises, resistance falls. Useful as a temperature sensor in circuits." },
+  { q: "Two 100Ω resistors are connected in parallel. What is the total resistance?", opts: ["200Ω", "100Ω", "50Ω", "25Ω"], ans: 2, exp: "For equal resistors in parallel: R_T = R/n = 100/2 = 50Ω. General formula: 1/R_T = 1/R₁ + 1/R₂." },
+  { q: "Which type of motion does a cam and follower mechanism produce from rotary input?", opts: ["Linear motion", "Reciprocating or oscillating motion", "Rotary motion", "Circular motion"], ans: 1, exp: "Cams convert rotary motion to reciprocating (up/down) or oscillating motion, depending on cam profile and follower type." },
+  { q: "What is Mechanical Advantage (MA) of a machine?", opts: ["Output speed ÷ Input speed", "Load force ÷ Effort force", "Input energy ÷ Output energy", "Distance moved by load ÷ Distance moved by effort"], ans: 1, exp: "MA = Load Force ÷ Effort Force. An MA > 1 means the machine multiplies force — you apply less effort than the load." },
+  { q: "A transformer has 500 primary turns and 100 secondary turns. If input voltage is 240V, what is output voltage?", opts: ["48V", "1200V", "240V", "120V"], ans: 0, exp: "V₂ = V₁ × (N₂/N₁) = 240 × (100/500) = 240 × 0.2 = 48V. This is a step-down transformer." },
+  { q: "What is the purpose of a design brief in the Systems Engineering Process?", opts: ["To document the final product specifications", "To outline the problem, purpose, constraints and evaluation criteria for a design", "To create a list of materials needed", "To record test results"], ans: 1, exp: "A design brief defines the scope of the project — what problem is being solved, who the user is, what constraints exist, and how the solution will be judged." },
+  { q: "Which of the following best describes a 'sub-system'?", opts: ["A smaller component within a component", "A system within a larger system that performs a specific function", "An alternative design for a system", "A testing protocol for evaluating systems"], ans: 1, exp: "Sub-systems are smaller, self-contained systems nested within a larger system. A car's braking system is a sub-system of the car." },
+  { q: "What does PWM stand for and what is it used for?", opts: ["Power Watt Measurement — measuring electrical power", "Pulse Width Modulation — simulating analog output from digital pins", "Parallel Wire Management — circuit design technique", "Programmed Wave Motion — motor control"], ans: 1, exp: "PWM (Pulse Width Modulation) rapidly switches a digital output on/off to simulate varying voltage levels — used to control motor speed, LED brightness, and servo positions." },
+  { q: "Hydraulics use liquid to transmit force. Compared to pneumatics, hydraulic systems are:", opts: ["Faster and lighter", "Less precise and weaker", "Capable of much greater forces and are more precise", "Cheaper and easier to maintain"], ans: 2, exp: "Liquids are incompressible, making hydraulics capable of very high forces with precise control. Pneumatics use compressible gas — faster but less forceful and precise." },
+  { q: "An effort of 50N moves 2m while lifting a load that moves 0.5m. What is the Velocity Ratio?", opts: ["25", "0.25", "4", "100"], ans: 2, exp: "VR = Distance moved by effort ÷ Distance moved by load = 2 ÷ 0.5 = 4." },
+  { q: "What energy transformation occurs in a DC electric motor?", opts: ["Chemical → Electrical", "Electrical → Kinetic (mechanical)", "Thermal → Electrical", "Kinetic → Electrical"], ans: 1, exp: "Electric motors convert electrical energy into kinetic (mechanical) energy — rotation. The reverse (kinetic → electrical) is a generator." },
+  { q: "In a series circuit with 3 components, if one breaks:", opts: ["The other two continue to work", "The whole circuit stops working", "Current increases in remaining components", "Voltage increases across remaining components"], ans: 1, exp: "In a series circuit, there is only one path for current. If any component fails (open circuit), the entire circuit stops working." },
+  { q: "Which risk control is highest in the hierarchy of controls?", opts: ["PPE (Personal Protective Equipment)", "Administrative controls (procedures)", "Engineering controls", "Elimination of the hazard"], ans: 3, exp: "The hierarchy from most to least effective: Elimination → Substitution → Engineering Controls → Administrative Controls → PPE. Always try to eliminate the hazard first." },
+  { q: "What is the purpose of a Gantt chart in project management?", opts: ["To record component costs", "To evaluate the final design against criteria", "To visually plan and schedule tasks over time", "To document material properties"], ans: 2, exp: "A Gantt chart shows tasks on a horizontal timeline with bars indicating start dates, duration, and dependencies — helping manage project scheduling." },
+  { q: "A 2nd class lever has the load between the fulcrum and effort. What is a real-world example?", opts: ["Scissors", "Fishing rod", "Wheelbarrow", "Tweezers"], ans: 2, exp: "A wheelbarrow is a classic 2nd class lever: fulcrum at the wheel, load in the bucket, effort at the handles. This arrangement always provides MA > 1." },
+  { q: "What does an LDR (Light Dependent Resistor) do in darkness?", opts: ["Its resistance decreases", "Its resistance increases", "It produces current", "It stores charge"], ans: 1, exp: "LDR resistance is high in darkness and low in bright light. This makes them useful in automatic lighting circuits that turn on when it gets dark." },
+  { q: "The efficiency of a machine is 75% and its VR is 4. What is the MA?", opts: ["3", "5.33", "0.1875", "16"], ans: 0, exp: "η = (MA/VR) × 100 → MA = (η × VR)/100 = (75 × 4)/100 = 3." },
+  { q: "Which component acts as an electronic switch, controlled by a small base current?", opts: ["Capacitor", "Resistor", "Transistor", "Diode"], ans: 2, exp: "A transistor acts as an electronic switch — a small current at the base controls a much larger current between collector and emitter." },
+  { q: "What is the main function of a relay in a circuit?", opts: ["To store electrical charge", "To amplify voltage", "To use a small electrical signal to switch a larger circuit on or off", "To convert AC to DC"], ans: 2, exp: "A relay uses an electromagnet (activated by a small control current) to physically switch a separate, often higher-powered circuit on or off." },
+  { q: "In the Systems Engineering Process, which stage involves testing the product against evaluation criteria?", opts: ["Identifying a Problem", "Generating and Designing", "Producing and Implementing", "Evaluating"], ans: 3, exp: "The Evaluating stage is where the finished product is tested against the criteria established in the design brief to determine if it successfully solves the problem." },
+  { q: "A block-and-tackle pulley system has 4 rope sections supporting the load. What is the VR and approximate MA?", opts: ["VR=2, MA=1", "VR=4, MA≈4 (less losses)", "VR=8, MA=4", "VR=1, MA=4"], ans: 1, exp: "VR = number of rope sections supporting the load = 4. MA ≈ VR × efficiency, so MA will be close to 4 but slightly less due to friction." },
+  { q: "What is the role of a Zener diode?", opts: ["To emit light when forward biased", "To convert AC to DC", "To maintain a stable reference voltage (voltage regulation)", "To amplify current"], ans: 2, exp: "A Zener diode is used in reverse-biased mode to maintain a stable reference voltage — it 'breaks down' at a specific reverse voltage, making it ideal for voltage regulation." },
+  { q: "Which type of motion does a piston in a car engine produce?", opts: ["Rotary", "Oscillating", "Reciprocating (linear back and forth)", "Helical"], ans: 2, exp: "A piston moves up and down (linear reciprocating motion). A crank shaft then converts this into rotary motion to drive the wheels." },
+  { q: "An engineer designs a ramp for wheelchair access. Which design principle does this primarily reflect?", opts: ["Ethical design", "Accessible (Universal) design", "Cradle-to-cradle design", "Agile design"], ans: 1, exp: "Accessible (Universal) design aims to make products and environments usable by all people, including those with disabilities. A wheelchair ramp enables access regardless of mobility." },
+  { q: "What type of gear converts rotary motion into linear motion?", opts: ["Bevel gear", "Helical gear", "Rack and pinion", "Worm gear"], ans: 2, exp: "A rack and pinion system converts the rotation of the pinion (circular gear) into linear movement along the rack (straight bar with teeth). Used in car steering." },
+  { q: "Which energy source is classified as renewable?", opts: ["Coal", "Natural gas", "Uranium (nuclear)", "Solar"], ans: 3, exp: "Solar energy is renewable — it comes from the sun, which will not run out on human timescales. Coal, natural gas, and nuclear (uranium) are non-renewable resources." },
+];
+
+let currentQ = 0, score = 0, answered = false;
+
+function initQuiz() {
+  currentQ = 0; score = 0; answered = false;
+  renderQuestion();
+}
+
+function renderQuestion() {
+  answered = false;
+  const q = questions[currentQ];
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = `
+    <div style="font-family:var(--mono);font-size:0.7rem;color:var(--text3);margin-bottom:1rem;text-transform:uppercase;letter-spacing:.1em">
+      Question ${currentQ+1} of ${questions.length} · Score: ${score}
+    </div>
+    <div class="quiz-question">${q.q}</div>
+    <div class="quiz-options" id="opts">
+      ${q.opts.map((o,i) => `<button class="quiz-opt" onclick="answer(${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}
+    </div>
+    <div class="quiz-feedback" id="feedback"></div>
+    <div class="quiz-nav">
+      <button class="btn" onclick="prevQ()" ${currentQ===0?'disabled':''}>← Prev</button>
+      <button class="btn primary" id="nextBtn" onclick="nextQ()" style="display:none">Next →</button>
+      <div class="quiz-progress">${currentQ+1} / ${questions.length}</div>
+    </div>
+  `;
+}
+
+function answer(idx) {
+  if (answered) return;
+  answered = true;
+  const q = questions[currentQ];
+  const opts = document.querySelectorAll('.quiz-opt');
+  const feedback = document.getElementById('feedback');
+  opts.forEach((o,i) => {
+    if (i === q.ans) o.classList.add('correct');
+    else if (i === idx) o.classList.add('wrong');
+    o.style.pointerEvents = 'none';
+  });
+  if (idx === q.ans) {
+    score++;
+    feedback.textContent = '✓ Correct! ' + q.exp;
+    feedback.className = 'quiz-feedback show correct';
+  } else {
+    feedback.textContent = '✗ Incorrect. ' + q.exp;
+    feedback.className = 'quiz-feedback show wrong';
+  }
+  document.getElementById('nextBtn').style.display = 'inline-block';
+  if (currentQ === questions.length - 1) {
+    document.getElementById('nextBtn').textContent = 'See Results';
+  }
+}
+
+function nextQ() {
+  if (currentQ < questions.length - 1) {
+    currentQ++;
+    renderQuestion();
+  } else {
+    showResults();
+  }
+}
+function prevQ() {
+  if (currentQ > 0) { currentQ--; renderQuestion(); }
+}
+function showResults() {
+  const pct = Math.round((score/questions.length)*100);
+  const container = document.getElementById('quiz-container');
+  let grade = pct >= 80 ? '🎉 Excellent!' : pct >= 60 ? '👍 Good job!' : '📚 Keep studying!';
+  container.innerHTML = `
+    <div style="text-align:center;padding:2rem 0">
+      <div style="font-family:var(--display);font-size:3rem;color:var(--accent)">${pct}%</div>
+      <div style="font-family:var(--mono);font-size:1rem;color:var(--text2);margin:.5rem 0">${score} / ${questions.length} correct</div>
+      <div style="font-size:1.5rem;margin:1rem 0">${grade}</div>
+      <button class="btn primary" onclick="initQuiz()" style="margin-top:1rem">Try Again</button>
+    </div>
+  `;
+}
+
+// ---- GLOSSARY ----
+const glossaryTerms = [
+  ["Closed Loop System", "A system that uses feedback from its output to automatically regulate or shut off the system when a set point is reached."],
+  ["Open Loop System", "A system with no feedback — it runs until manually stopped or until a timer finishes."],
+  ["Sub-system", "A smaller system that operates within a larger system, performing a specific function as part of the whole."],
+  ["Mechanical Advantage (MA)", "The ratio of output force (load) to input force (effort). MA > 1 means the machine multiplies force."],
+  ["Velocity Ratio (VR)", "The ratio of the distance moved by the effort to the distance moved by the load in a machine."],
+  ["Efficiency (η)", "The ratio of useful output to total input, expressed as a percentage. Always less than 100% due to energy losses."],
+  ["Gear Ratio", "The ratio of the number of teeth on the driven gear to the number of teeth on the driver gear."],
+  ["Ohm's Law", "The relationship V = I × R, where Voltage equals Current multiplied by Resistance."],
+  ["Series Circuit", "A circuit where all components are connected in a single loop — same current flows through all."],
+  ["Parallel Circuit", "A circuit where components are on separate branches — same voltage across all, current is split."],
+  ["Transistor", "A semiconductor device that acts as an electronic switch or amplifier, controlled by a small base current."],
+  ["Diode", "A component that allows current to flow in one direction only (from anode to cathode)."],
+  ["LDR", "Light Dependent Resistor — resistance decreases as light intensity increases."],
+  ["Thermistor (NTC)", "A resistor whose resistance decreases as temperature increases (Negative Temperature Coefficient)."],
+  ["Capacitor", "An electronic component that stores electrical charge and energy; measured in Farads."],
+  ["Relay", "An electromagnetically operated switch that uses a small control current to switch a larger circuit."],
+  ["PWM", "Pulse Width Modulation — a technique of rapidly switching a digital signal to simulate an analog level."],
+  ["Microcontroller", "A small computer on a single chip with a processor, memory, and programmable I/O pins."],
+  ["Design Brief", "A document defining the problem, purpose, user, constraints, and evaluation criteria for a design project."],
+  ["IPO Diagram", "Input-Process-Output diagram — a simple block diagram showing how a system transforms inputs into outputs."],
+  ["Reciprocating Motion", "Back-and-forth linear motion (e.g. a piston, saw blade)."],
+  ["Rotary Motion", "Circular motion around an axis (e.g. a gear, wheel, motor shaft)."],
+  ["Cam & Follower", "A mechanism that converts rotary motion into reciprocating or oscillating motion using a profiled disc (cam)."],
+  ["Rack & Pinion", "A mechanism that converts rotary motion (pinion gear) into linear motion (rack)."],
+  ["Pascal's Law", "Pressure applied to a confined fluid is transmitted equally in all directions. Used in hydraulic systems."],
+  ["Bevel Gear", "A gear with teeth on a conical surface, used to transfer motion between shafts at an angle (usually 90°)."],
+  ["Worm Gear", "A gear pair with high reduction ratio; the worm (screw) drives a worm wheel. Usually non-reversible."],
+  ["Transformer", "An electrical device using electromagnetic induction to change AC voltage levels between primary and secondary coils."],
+  ["Evaluation Criteria", "The specific, measurable standards against which a design solution is assessed."],
+  ["Hierarchy of Controls", "A ranked framework for managing hazards: Elimination → Substitution → Engineering → Administrative → PPE."],
+  ["Feedback", "Information about the output of a system that is fed back as input to regulate system behaviour."],
+  ["Zener Diode", "A diode designed to operate in reverse breakdown at a specific voltage, used for voltage regulation."],
+  ["Torque", "A rotational force — the tendency of a force to rotate an object around an axis. Measured in Newton-metres (Nm)."],
+  ["Subsystem Interaction", "The way different sub-systems within a larger system communicate, share resources, or affect each other."],
+];
+
+function renderGlossary() {
+  const dl = document.getElementById('glossary-list');
+  if (dl.children.length > 0) return;
+  const sorted = [...glossaryTerms].sort((a,b) => a[0].localeCompare(b[0]));
+  sorted.forEach(([term, def]) => {
+    const div = document.createElement('div');
+    div.className = 'glossary-item';
+    div.innerHTML = `<dt>${term}</dt><dd>${def}</dd>`;
+    dl.appendChild(div);
+  });
+}
+</script>
+</body>
+</html>
